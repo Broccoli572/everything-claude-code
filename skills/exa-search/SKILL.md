@@ -1,6 +1,6 @@
 ---
 name: exa-search
-description: Neural search via Exa MCP for web, code, and company research. Use when the user needs web search, code examples, company intel, people lookup, or AI-powered deep research with Exa's neural search engine.
+description: Use Exa search when explicitly requested or when the task needs its specialized retrieval capabilities.
 origin: ECC
 ---
 
@@ -10,15 +10,11 @@ Neural search for web content, code, companies, and people via the Exa MCP serve
 
 ## When to Activate
 
-- User needs current web information or news
-- Searching for code examples, API docs, or technical references
-- Researching companies, competitors, or market players
-- Finding professional profiles or people in a domain
-- Running background research for any development task
-- User says "search for", "look up", "find", or "what's the latest on"
+Use only when Exa is requested or needed and the current host exposes the appropriate tool. Generic search terms alone do not select a provider. Send minimal public queries and avoid private code or identifiers.
 
-## MCP Requirement
+## Optional setup
 
+Check the host configuration first. Only configure a service on request. The following is a Claude Code example.
 Exa MCP server must be configured. Add to `~/.claude.json`:
 
 ```json

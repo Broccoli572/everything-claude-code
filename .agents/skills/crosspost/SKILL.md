@@ -1,6 +1,6 @@
 ---
 name: crosspost
-description: Multi-platform content distribution across X, LinkedIn, Threads, and Bluesky. Adapts content per platform using content-engine patterns. Never posts identical content cross-platform. Use when the user wants to distribute content across social platforms.
+description: Adapt content for multiple social platforms. Deliver drafts by default and publish only within explicit authorization.
 origin: ECC
 ---
 
@@ -18,7 +18,7 @@ Distribute content across multiple social platforms with platform-native adaptat
 ## Core Rules
 
 1. **Never post identical content cross-platform.** Each platform gets a native adaptation.
-2. **Primary platform first.** Post to the main platform, then adapt for others.
+2. **Draft first.** Write the main version, then adapt it for each destination before considering publication.
 3. **Respect platform conventions.** Length limits, formatting, link handling all differ.
 4. **One idea per post.** If the source content has multiple ideas, split across posts.
 5. **Attribution matters.** If crossposting someone else's content, credit the source.
@@ -43,7 +43,7 @@ Start with the core idea. Use `content-engine` skill for high-quality drafts:
 
 ### Step 2: Identify Target Platforms
 
-Ask the user or determine from context:
+Use the supplied brief. Ask only for missing details that affect the result:
 - Which platforms to target
 - Priority order (primary gets the best version)
 - Any platform-specific requirements (e.g., LinkedIn needs professional tone)
@@ -74,18 +74,13 @@ For each target platform, transform the content:
 - Community-oriented tone
 - Use feeds/lists for topic targeting instead of hashtags
 
-### Step 4: Post Primary Platform
+### Step 4: Deliver drafts
 
-Post to the primary platform first:
-- Use `x-api` skill for X
-- Use platform-specific APIs or tools for others
-- Capture the post URL for cross-referencing
+Check the content against each platform's current limits and the quality gate below. Deliver the drafts and stop unless publication is explicitly authorized.
 
-### Step 5: Post to Secondary Platforms
+### Step 5: Publish within scope
 
-Post adapted versions to remaining platforms:
-- Stagger timing (not all at once — 30-60 min gaps)
-- Include cross-platform references where appropriate ("longer thread on X" etc.)
+Verify the authorized account, content, channels and timing. Use only approved tools. Record each outcome and post URL. If a request times out, check for an existing post before retrying. Report uncertain status and partial success without duplicating posts.
 
 ## Content Adaptation Examples
 

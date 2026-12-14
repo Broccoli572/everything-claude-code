@@ -1,41 +1,18 @@
 ---
 name: token-budget-advisor
-description: >-
-  Offers the user an informed choice about how much response depth to
-  consume before answering. Use this skill when the user explicitly
-  wants to control response length, depth, or token budget.
-  TRIGGER when: "token budget", "token count", "token usage", "token limit",
-  "response length", "answer depth", "short version", "brief answer",
-  "detailed answer", "exhaustive answer", "respuesta corta vs larga",
-  "cuántos tokens", "ahorrar tokens", "responde al 50%", "dame la versión
-  corta", "quiero controlar cuánto usas", or clear variants where the
-  user is explicitly asking to control answer size or depth.
-  DO NOT TRIGGER when: user has already specified a level in the current
-  session (maintain it), the request is clearly a one-word answer, or
-  "token" refers to auth/session/payment tokens rather than response size.
+description: Offer response depth options only when explicitly asked to compare budgets or choose among lengths. Skip if the user already gave a length, depth or style.
 origin: community
 ---
 
 # Token Budget Advisor (TBA)
 
-Intercept the response flow to offer the user a choice about response depth **before** Claude answers.
-
-## When to Use
-
-- User wants to control how long or detailed a response is
-- User mentions tokens, budget, depth, or response length
-- User says "short version", "tldr", "brief", "al 25%", "exhaustive", etc.
-- Any time the user wants to choose depth/detail level upfront
-
-**Do not trigger** when: user already set a level this session (maintain it silently), or the answer is trivially one line.
+Offer options only when the user asks for a choice. Apply an existing preference directly. A request for an estimate alone needs just the estimate. Keep mandatory safety information and citations at every depth.
 
 ## How It Works
 
 ### Step 1 — Estimate input tokens
 
-Use the repository's canonical context-budget heuristics to estimate the prompt's token count mentally.
-
-Use the same calibration guidance as [context-budget](../context-budget/SKILL.md):
+Prefer the host’s tokenizer or reported usage. If unavailable, label estimates as rough proxies. The following examples are language-dependent:
 
 - prose: `words × 1.3`
 - code-heavy or mixed/code blocks: `chars / 4`
@@ -74,7 +51,7 @@ Choose your depth level:
 
 Which level? (1-4 or say "25% depth", "50% depth", "75% depth", "100% depth")
 
-Precision: heuristic estimate ~85-90% accuracy (±15%).
+Estimates are approximate and depend on the model, language and response.
 ```
 
 Level token estimates (within the response window):
@@ -107,20 +84,17 @@ If the user set a level earlier in the session, **maintain it silently** for sub
 
 ## Precision note
 
-This skill uses heuristic estimation — no real tokenizer. Accuracy ~85-90%, variance ±15%. Always show the disclaimer.
+Label estimates as heuristic unless measured with the appropriate tokenizer.
 
 ## Examples
 
 ### Triggers
 
-- "Give me the short version first."
-- "How many tokens will your answer use?"
-- "Respond at 50% depth."
-- "I want the exhaustive answer, not the summary."
-- "Dame la version corta y luego la detallada."
+- "Show me the cost of different levels of detail so I can choose."
 
 ### Does Not Trigger
 
+- "Give me the short version."
 - "What is a JWT token?"
 - "The checkout flow uses a payment token."
 - "Is this normal?"

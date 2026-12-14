@@ -6,7 +6,7 @@ origin: ECC
 
 # X API
 
-Programmatic interaction with X (Twitter) for posting, reading, searching, and analytics.
+Separate reads from writes. Use read-only access for research. Publish, message or modify an account only with explicit authorization for that account and content. Check uncertain outcomes before retrying writes. Use current endpoint limits and response headers.
 
 ## When to Activate
 

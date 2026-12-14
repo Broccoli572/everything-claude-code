@@ -8,6 +8,8 @@ origin: ECC
 
 This skill ensures all code development follows TDD principles with comprehensive test coverage.
 
+Use the test runner and scripts declared by this project. npm, Jest, watch mode, CI and hook snippets below are examples. Verify availability before use and preserve mandatory checks.
+
 ## When to Activate
 
 - Writing new features or functionality
@@ -48,6 +50,8 @@ ALWAYS write tests first, then implement code to make tests pass.
 - UI interactions
 
 ## TDD Workflow Steps
+
+Record the failing target, intended failure, successful rerun and refactor checks. Stage changes or create checkpoint commits only when explicitly requested for the current task.
 
 ### Step 1: Write User Journeys
 ```
@@ -111,10 +115,8 @@ Improve code quality while keeping tests green:
 - Enhance readability
 
 ### Step 7: Verify Coverage
-```bash
-npm run test:coverage
-# Verify 80%+ coverage achieved
-```
+
+Check the measured result against the required minimum of 80% and any stricter project policy. Missing coverage is unverified.
 
 ## Testing Patterns
 
@@ -292,9 +294,7 @@ jest.mock('@/lib/openai', () => ({
 ## Test Coverage Verification
 
 ### Run Coverage Report
-```bash
-npm run test:coverage
-```
+Resolve the configured coverage command from the project manifest or CI. For ECC itself, use `npm run coverage`. Run the configured test suite separately when required. The following threshold example applies to Jest only.
 
 ### Coverage Thresholds
 ```json

@@ -1,6 +1,6 @@
 ---
 name: backend-patterns
-description: Backend architecture patterns, API design, database optimization, and server-side best practices for Node.js, Express, and Next.js API routes.
+description: Implement and review Node.js server internals, data access, services, middleware and caching for Express or Next.js.
 origin: ECC
 ---
 
@@ -10,7 +10,7 @@ Backend architecture patterns and best practices for scalable server-side applic
 
 ## When to Activate
 
-- Designing REST or GraphQL API endpoints
+- Implementing an established API contract. For public HTTP contract design, use `api-design` and consult the examples below only as needed.
 - Implementing repository, service, or controller layers
 - Optimizing database queries (N+1, indexing, connection pooling)
 - Adding caching (Redis, in-memory, HTTP cache headers)

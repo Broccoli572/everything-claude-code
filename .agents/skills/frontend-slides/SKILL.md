@@ -1,6 +1,6 @@
 ---
 name: frontend-slides
-description: Create stunning, animation-rich HTML presentations from scratch or by converting PowerPoint files. Use when the user wants to build a presentation, convert a PPT/PPTX to web, or create slides for a talk/pitch. Helps non-designers discover their aesthetic through visual exploration rather than abstract choices.
+description: Create or revise HTML slide decks and convert PowerPoint to web slides. Explore visual alternatives only for an open style brief.
 origin: ECC
 ---
 
@@ -43,15 +43,13 @@ Ask only the minimum needed:
 - length: short (5-10), medium (10-20), long (20+)
 - content state: finished copy, rough notes, topic only
 
-If the user has content, ask them to paste it before styling.
+Use supplied material directly. Request source content only when it is missing and needed.
 
 ### 3. Discover Style
 
-Default to visual exploration.
+Use an existing preset, brand guide, supplied visual reference or established deck style directly. Skip preview rounds for targeted revisions.
 
-If the user already knows the desired preset, skip previews and use it directly.
-
-Otherwise:
+For an open-ended style exploration:
 1. Ask what feeling the deck should create: impressed, energized, focused, inspired.
 2. Generate **3 single-slide preview files** in `.ecc-design/slide-previews/`.
 3. Each preview must be self-contained, show typography/color/motion clearly, and stay under roughly 100 lines of slide content.

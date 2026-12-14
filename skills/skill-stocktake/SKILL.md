@@ -1,40 +1,26 @@
 ---
-description: "Use when auditing Claude skills and commands for quality. Supports Quick Scan (changed skills only) and Full Stocktake modes with sequential subagent batch evaluation."
+name: skill-stocktake
+description: Review a specified inventory of skill and command files for quality and duplication, using a full review or changed files only.
 origin: ECC
 ---
 
 # skill-stocktake
 
-Slash command (`/skill-stocktake`) that audits all Claude skills and commands using a quality checklist + AI holistic judgment. Supports two modes: Quick Scan for recently changed skills, and Full Stocktake for a complete review.
+Identify the requested scope before scanning. List paths found and reviewed, and separate source templates from installed copies. Do not assume that files in a repository are enabled globally.
 
 ## Scope
 
-The command targets the following paths **relative to the directory where it is invoked**:
-
-| Path | Description |
-|------|-------------|
-| `~/.claude/skills/` | Global skills (all projects) |
-| `{cwd}/.claude/skills/` | Project-level skills (if the directory exists) |
-
-**At the start of Phase 1, the command explicitly lists which paths were found and scanned.**
-
-### Targeting a specific project
-
-To include project-level skills, run from that project's root directory:
-
-```bash
-cd ~/path/to/my-project
-/skill-stocktake
-```
-
-If the project has no `.claude/skills/` directory, only global skills and commands are evaluated.
+- For repository audits, inspect the requested skill roots (for example `skills/` and `.agents/skills/`) at the chosen revision. Compare matching paths without installing or synchronizing them.
+- For installed skills, use the host's reported locations within the authorized scope. The Claude Code helpers below assume `~/.claude/skills/` and optionally `{cwd}/.claude/skills/`. Do not scan a global location for a project-only request.
+- Use the following helper commands only in a matching Claude Code setup with the scripts installed and permission to write the cache. For other hosts or a read-only audit, use the scoped inventory and checklist directly, without running helpers, writing a cache or modifying skills.
+- Evaluate directly when delegation is unavailable or unauthorized. The Agent example is optional.
 
 ## Modes
 
-| Mode | Trigger | Duration |
-|------|---------|---------|
-| Quick Scan | `results.json` exists (default) | 5–10 min |
-| Full Stocktake | `results.json` absent, or `/skill-stocktake full` | 20–30 min |
+| Mode | Trigger |
+|------|---------|
+| Quick Scan | A compatible previous inventory is available for this scope |
+| Full Stocktake | No compatible baseline or a full review is requested |
 
 **Results cache:** `~/.claude/skills/skill-stocktake/results.json`
 
@@ -74,7 +60,7 @@ Scanning:
 
 ### Phase 2 — Quality Evaluation
 
-Launch an Agent tool subagent (**general-purpose agent**) with the full inventory and checklist:
+Optional delegation example for authorized, supported environments:
 
 ```text
 Agent(
@@ -96,7 +82,7 @@ The subagent reads each skill, applies the checklist, and returns per-skill JSON
 
 `{ "verdict": "Keep"|"Improve"|"Update"|"Retire"|"Merge into [X]", "reason": "..." }`
 
-**Chunk guidance:** Process ~20 skills per subagent invocation to keep context manageable. Save intermediate results to `results.json` (`status: "in_progress"`) after each chunk.
+Process a batch size appropriate for the active context. Only save intermediate results to an authorized cache, with status `in_progress`.
 
 After all skills are evaluated: set `status: "completed"`, proceed to Phase 3.
 

@@ -1,20 +1,12 @@
 ---
 name: coding-standards
-description: Universal coding standards, best practices, and patterns for TypeScript, JavaScript, React, and Node.js development.
+description: Establish JavaScript or TypeScript conventions or perform a focused standards review for React, Node.js or related code.
 origin: ECC
 ---
 
 # Coding Standards & Best Practices
 
-Universal coding standards applicable across all projects.
-
-## When to Activate
-
-- Starting a new project or module
-- Reviewing code for quality and maintainability
-- Refactoring existing code to follow conventions
-- Enforcing naming, formatting, or structural consistency
-- Setting up linting, formatting, or type-checking rules
+Use when choosing or reviewing standards. For ordinary edits, follow local conventions and existing lint and formatting checks. For API contracts, consult `api-design`.
 - Onboarding new contributors to coding conventions
 
 ## Code Quality Principles

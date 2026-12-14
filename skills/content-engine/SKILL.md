@@ -16,9 +16,9 @@ Turn one idea into strong, platform-native content instead of posting the same t
 - repurposing articles, podcasts, demos, or docs into social content
 - building a lightweight content plan around a launch, milestone, or theme
 
-## First Questions
+## Brief
 
-Clarify:
+Extract the following from supplied materials. Ask only if an unresolved detail would change the draft. Publishing requires separate authorization.
 - source asset: what are we adapting from
 - audience: builders, investors, customers, operators, or general audience
 - platform: X, LinkedIn, TikTok, YouTube, newsletter, or multi-platform

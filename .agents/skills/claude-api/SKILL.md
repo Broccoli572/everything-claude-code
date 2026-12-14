@@ -18,13 +18,7 @@ Build applications with the Anthropic Claude API and SDKs.
 
 ## Model Selection
 
-| Model | ID | Best For |
-|-------|-----|----------|
-| Opus 4.6 | `claude-opus-4-6` | Complex reasoning, architecture, research |
-| Sonnet 4.6 | `claude-sonnet-4-6` | Balanced coding, most development tasks |
-| Haiku 4.5 | `claude-haiku-4-5-20251001` | Fast responses, high-volume, cost-sensitive |
-
-Default to Sonnet 4.6 unless the task requires deep reasoning (Opus) or speed/cost optimization (Haiku).
+For Anthropic application code, use the model configured by the application and verify support for the requested features. The examples assume a validated `ANTHROPIC_MODEL` environment variable. Keep the coding assistant’s session model independent.
 
 ## Python SDK
 
@@ -37,12 +31,15 @@ pip install anthropic
 ### Basic Message
 
 ```python
+import os
 import anthropic
+
+model_id = os.environ["ANTHROPIC_MODEL"]
 
 client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY from env
 
 message = client.messages.create(
-    model="claude-sonnet-4-6",
+    model=model_id,
     max_tokens=1024,
     messages=[
         {"role": "user", "content": "Explain async/await in Python"}
@@ -55,7 +52,7 @@ print(message.content[0].text)
 
 ```python
 with client.messages.stream(
-    model="claude-sonnet-4-6",
+    model=model_id,
     max_tokens=1024,
     messages=[{"role": "user", "content": "Write a haiku about coding"}]
 ) as stream:
@@ -67,7 +64,7 @@ with client.messages.stream(
 
 ```python
 message = client.messages.create(
-    model="claude-sonnet-4-6",
+    model=model_id,
     max_tokens=1024,
     system="You are a senior Python developer. Be concise.",
     messages=[{"role": "user", "content": "Review this function"}]
@@ -87,10 +84,13 @@ npm install @anthropic-ai/sdk
 ```typescript
 import Anthropic from "@anthropic-ai/sdk";
 
+const modelId = process.env.ANTHROPIC_MODEL;
+if (!modelId) throw new Error("Set ANTHROPIC_MODEL");
+
 const client = new Anthropic(); // reads ANTHROPIC_API_KEY from env
 
 const message = await client.messages.create({
-  model: "claude-sonnet-4-6",
+  model: modelId,
   max_tokens: 1024,
   messages: [
     { role: "user", content: "Explain async/await in TypeScript" }
@@ -103,7 +103,7 @@ console.log(message.content[0].text);
 
 ```typescript
 const stream = client.messages.stream({
-  model: "claude-sonnet-4-6",
+  model: modelId,
   max_tokens: 1024,
   messages: [{ role: "user", content: "Write a haiku" }],
 });
@@ -136,7 +136,7 @@ tools = [
 ]
 
 message = client.messages.create(
-    model="claude-sonnet-4-6",
+    model=model_id,
     max_tokens=1024,
     tools=tools,
     messages=[{"role": "user", "content": "What's the weather in SF?"}]
@@ -149,7 +149,7 @@ for block in message.content:
         result = get_weather(**block.input)
         # Send result back
         follow_up = client.messages.create(
-            model="claude-sonnet-4-6",
+            model=model_id,
             max_tokens=1024,
             tools=tools,
             messages=[
@@ -173,7 +173,7 @@ with open("diagram.png", "rb") as f:
     image_data = base64.standard_b64encode(f.read()).decode("utf-8")
 
 message = client.messages.create(
-    model="claude-sonnet-4-6",
+    model=model_id,
     max_tokens=1024,
     messages=[{
         "role": "user",
@@ -191,7 +191,7 @@ For complex reasoning tasks:
 
 ```python
 message = client.messages.create(
-    model="claude-sonnet-4-6",
+    model=model_id,
     max_tokens=16000,
     thinking={
         "type": "enabled",
@@ -213,7 +213,7 @@ Cache large system prompts or context to reduce costs:
 
 ```python
 message = client.messages.create(
-    model="claude-sonnet-4-6",
+    model=model_id,
     max_tokens=1024,
     system=[
         {"type": "text", "text": large_system_prompt, "cache_control": {"type": "ephemeral"}}
@@ -237,7 +237,7 @@ batch = client.messages.batches.create(
         {
             "custom_id": f"request-{i}",
             "params": {
-                "model": "claude-sonnet-4-6",
+                "model": model_id,
                 "max_tokens": 1024,
                 "messages": [{"role": "user", "content": prompt}]
             }
@@ -283,7 +283,7 @@ messages = [{"role": "user", "content": "Review the auth module for security iss
 
 while True:
     response = client.messages.create(
-        model="claude-sonnet-4-6",
+        model=model_id,
         max_tokens=4096,
         tools=tools,
         messages=messages,
@@ -330,8 +330,8 @@ except APIError as e:
 # Required
 export ANTHROPIC_API_KEY="your-api-key-here"
 
-# Optional: set default model
-export ANTHROPIC_MODEL="claude-sonnet-4-6"
+# Supply the approved model ID from application configuration.
+: "${ANTHROPIC_MODEL:?Set ANTHROPIC_MODEL}"
 ```
 
 Never hardcode API keys. Always use environment variables.

@@ -1,6 +1,6 @@
 ---
 name: everything-claude-code-conventions
-description: Development conventions and patterns for everything-claude-code. JavaScript project with conventional commits.
+description: Use only for maintenance of the Everything Claude Code (ECC) repository itself, including its JavaScript tools, tests and commit conventions.
 ---
 
 # Everything Claude Code Conventions
@@ -19,11 +19,7 @@ This skill teaches Claude the development patterns and conventions used in every
 
 ## When to Use This Skill
 
-Activate this skill when:
-- Making changes to this repository
-- Adding new features following established patterns
-- Writing tests that match project conventions
-- Creating commits with proper message format
+Apply only inside the ECC source repository. This guide does not control projects that install ECC. Commit examples only apply to requested commits.
 
 ## Commit Conventions
 
@@ -149,7 +145,7 @@ import { useAuth } from './hooks/useAuth'
 
 ### Test Framework
 
-No specific test framework detected — use the repository's existing test patterns.
+Read ECC’s package.json for current scripts. Run `npm test` for the project suite and `npm run coverage` for its coverage gate.
 
 ### File Pattern: `*.test.js`
 
@@ -160,7 +156,7 @@ No specific test framework detected — use the repository's existing test patte
 
 ### Coverage
 
-This project has coverage reporting configured. Aim for 80%+ coverage.
+ECC enforces at least 80% for lines, functions, branches and statements through its coverage script.
 
 
 ## Error Handling

@@ -6,7 +6,7 @@ origin: ECC
 
 # X API
 
-Programmatic interaction with X (Twitter) for posting, reading, searching, and analytics.
+Separate reads from writes. Use read-only access for research. Publish, message or modify an account only with explicit authorization for that account and content. Check uncertain outcomes before retrying writes. Use current endpoint limits and response headers.
 
 ## When to Activate
 
@@ -155,17 +155,9 @@ resp = oauth.post(
 )
 ```
 
-## Rate Limits Reference
+## Rate Limits
 
-| Endpoint | Limit | Window |
-|----------|-------|--------|
-| POST /2/tweets | 200 | 15 min |
-| GET /2/tweets/search/recent | 450 | 15 min |
-| GET /2/users/:id/tweets | 1500 | 15 min |
-| GET /2/users/by/username | 300 | 15 min |
-| POST media/upload | 415 | 15 min |
-
-Always check `x-rate-limit-remaining` and `x-rate-limit-reset` headers.
+Limits vary by endpoint, account tier and authorization. Check `x-rate-limit-remaining` and `x-rate-limit-reset` headers.
 
 ```python
 import time

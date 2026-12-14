@@ -27,8 +27,7 @@ notify = [
   "-sound", "default",
 ]
 
-# Persistent instructions are appended to every prompt (additive, unlike
-# model_instructions_file which replaces AGENTS.md).
+# Keep the project guidance separate from built-in instruction overrides.
 persistent_instructions = "Follow project AGENTS.md guidelines. Use available MCP servers when they can help."
 
 # model_instructions_file replaces built-in instructions instead of AGENTS.md,

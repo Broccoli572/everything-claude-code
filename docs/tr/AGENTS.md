@@ -1,62 +1,16 @@
 # Everything Claude Code (ECC) — Agent Talimatları
 
-Bu, yazılım geliştirme için 28 özel agent, 116 skill, 59 command ve otomatik hook iş akışları sağlayan **üretime hazır bir AI kodlama eklentisidir**.
-
-**Sürüm:** 1.9.0
+Sürüm için [package.json](../../package.json) dosyasına bakın. Etkin ortamda kullanılabilen rolleri ve becerileri kontrol edin.
 
 ## Temel İlkeler
 
-1. **Agent-Öncelikli** — Alan görevleri için özel agentlara delege edin
+1. **İş bölümü** — Yalnızca yetki verilmişse ve uygun roller varsa bağımsız işleri devredin.
 2. **Test-Odaklı** — Uygulamadan önce testler yazın, %80+ kapsama gereklidir
 3. **Güvenlik-Öncelikli** — Güvenlikten asla taviz vermeyin; tüm girdileri doğrulayın
 4. **Değişmezlik** — Her zaman yeni nesneler oluşturun, mevcut olanları asla değiştirmeyin
 5. **Çalıştırmadan Önce Planlayın** — Karmaşık özellikleri kod yazmadan önce planlayın
 
-## Mevcut Agentlar
-
-| Agent | Amaç | Ne Zaman Kullanılır |
-|-------|---------|-------------|
-| planner | Uygulama planlaması | Karmaşık özellikler, yeniden düzenleme |
-| architect | Sistem tasarımı ve ölçeklenebilirlik | Mimari kararlar |
-| tdd-guide | Test-odaklı geliştirme | Yeni özellikler, hata düzeltmeleri |
-| code-reviewer | Kod kalitesi ve sürdürülebilirlik | Kod yazma/değiştirme sonrası |
-| security-reviewer | Güvenlik açığı tespiti | Commitlerden önce, hassas kod |
-| build-error-resolver | Build/tip hatalarını düzeltme | Build başarısız olduğunda |
-| e2e-runner | Uçtan uca Playwright testi | Kritik kullanıcı akışları |
-| refactor-cleaner | Ölü kod temizleme | Kod bakımı |
-| doc-updater | Dokümantasyon ve codemaps | Dokümanları güncelleme |
-| docs-lookup | Dokümantasyon ve API referans araştırması | Kütüphane/API dokümantasyon soruları |
-| cpp-reviewer | C++ kod incelemesi | C++ projeleri |
-| cpp-build-resolver | C++ build hataları | C++ build başarısızlıkları |
-| go-reviewer | Go kod incelemesi | Go projeleri |
-| go-build-resolver | Go build hataları | Go build başarısızlıkları |
-| kotlin-reviewer | Kotlin kod incelemesi | Kotlin/Android/KMP projeleri |
-| kotlin-build-resolver | Kotlin/Gradle build hataları | Kotlin build başarısızlıkları |
-| database-reviewer | PostgreSQL/Supabase uzmanı | Şema tasarımı, sorgu optimizasyonu |
-| python-reviewer | Python kod incelemesi | Python projeleri |
-| java-reviewer | Java ve Spring Boot kod incelemesi | Java/Spring Boot projeleri |
-| java-build-resolver | Java/Maven/Gradle build hataları | Java build başarısızlıkları |
-| chief-of-staff | İletişim önceliklendirme ve taslaklar | Çok kanallı email, Slack, LINE, Messenger |
-| loop-operator | Otonom döngü yürütme | Döngüleri güvenli çalıştırma, takılmaları izleme, müdahale |
-| harness-optimizer | Harness yapılandırma ayarlama | Güvenilirlik, maliyet, verimlilik |
-| rust-reviewer | Rust kod incelemesi | Rust projeleri |
-| rust-build-resolver | Rust build hataları | Rust build başarısızlıkları |
-| pytorch-build-resolver | PyTorch runtime/CUDA/eğitim hataları | PyTorch build/eğitim başarısızlıkları |
-| typescript-reviewer | TypeScript/JavaScript kod incelemesi | TypeScript/JavaScript projeleri |
-
-## Agent Orkestrasyonu
-
-Agentları kullanıcı istemi olmadan proaktif olarak kullanın:
-- Karmaşık özellik istekleri → **planner**
-- Yeni yazılan/değiştirilen kod → **code-reviewer**
-- Hata düzeltme veya yeni özellik → **tdd-guide**
-- Mimari karar → **architect**
-- Güvenlik açısından hassas kod → **security-reviewer**
-- Çok kanallı iletişim önceliklendirme → **chief-of-staff**
-- Otonom döngüler / döngü izleme → **loop-operator**
-- Harness yapılandırma güvenilirliği ve maliyeti → **harness-optimizer**
-
-Bağımsız işlemler için paralel yürütme kullanın — birden fazla agenti aynı anda başlatın.
+Küçük değişiklikleri doğrudan yapın. Paralel işlerde yazma çakışmalarını önleyin. Bir rol yoksa kontrolü kendiniz yapın ve bekleyen zorunlu bağımsız incelemeleri bildirin.
 
 ## Güvenlik Kuralları
 
@@ -70,9 +24,7 @@ Bağımsız işlemler için paralel yürütme kullanın — birden fazla agenti 
 - Tüm endpointlerde hız sınırlama
 - Hata mesajları hassas veri sızdırmıyor
 
-**Sır yönetimi:** Sırları asla sabit kodlamayın. Ortam değişkenlerini veya bir sır yöneticisini kullanın. Başlangıçta gerekli sırları doğrulayın. İfşa edilen sırları hemen döndürün.
-
-**Güvenlik sorunu bulunursa:** DUR → security-reviewer agentini kullan → KRİTİK sorunları düzelt → ifşa edilen sırları döndür → kod tabanını benzer sorunlar için incele.
+Sırları ortam değişkenlerinde veya bir sır yöneticisinde tutun. Başlangıçta doğrulayın. Güvenlik sorununda etkilenen işlemleri durdurun ve hassas verileri gizleyerek inceleme başlatın. Kritik sorunları düzeltin ve benzerlerini arayın. Açığa çıkan sırları yetkili süreçle hemen yenileyin veya sorumlu kişiye derhal bildirin.
 
 ## Kodlama Stili
 
@@ -108,48 +60,21 @@ Başarısızlık sorunlarını giderin: test izolasyonunu kontrol edin → mockl
 
 ## Geliştirme İş Akışı
 
-1. **Planlama** — Planner agentini kullanın, bağımlılıkları ve riskleri belirleyin, aşamalara bölün
-2. **TDD** — tdd-guide agentini kullanın, önce testleri yazın, uygulayın, yeniden düzenleyin
-3. **İnceleme** — code-reviewer agentini hemen kullanın, KRİTİK/YÜKSEK sorunları ele alın
+1. Karmaşık işler için riskleri ve bağımlılıkları belirleyin.
+2. Yukarıdaki test gereksinimlerine uyun.
+3. Değişiklikleri inceleyin ve kritik veya yüksek öncelikli sorunları giderin.
 4. **Bilgiyi doğru yerde yakalayın**
-   - Kişisel hata ayıklama notları, tercihler ve geçici bağlam → otomatik bellek
+   - Kişisel bellek için izin alın. Hassas bilgileri kaydetmeyin.
    - Takım/proje bilgisi (mimari kararlar, API değişiklikleri, runbook'lar) → projenin mevcut doküman yapısı
    - Mevcut görev zaten ilgili dokümanları veya kod yorumlarını üretiyorsa, aynı bilgiyi başka yerde çoğaltmayın
    - Açık bir proje doküman konumu yoksa, yeni bir üst düzey dosya oluşturmadan önce sorun
-5. **Commit** — Conventional commits formatı, kapsamlı PR özetleri
+5. Commit, push ve PR açma işlemlerini yalnızca her biri için verilen yetki kapsamında yapın.
 
 ## Git İş Akışı
 
 **Commit formatı:** `<type>: <description>` — Tipler: feat, fix, refactor, docs, test, chore, perf, ci
 
-**PR iş akışı:** Tam commit geçmişini analiz edin → kapsamlı özet taslağı oluşturun → test planı ekleyin → `-u` bayrağıyla pushlayın.
-
-## Mimari Desenler
-
-**API yanıt formatı:** Başarı göstergesi, veri yükü, hata mesajı ve sayfalandırma metadatası içeren tutarlı zarf.
-
-**Repository deseni:** Veri erişimini standart arayüz arkasında kapsülleyin (findAll, findById, create, update, delete). İş mantığı depolama mekanizmasına değil, soyut arayüze bağlıdır.
-
-**Skeleton projeleri:** Savaş testinden geçmiş şablonları arayın, paralel agentlarla değerlendirin (güvenlik, genişletilebilirlik, uygunluk), en iyi eşleşmeyi klonlayın, kanıtlanmış yapı içinde yineleyin.
-
-## Performans
-
-**Bağlam yönetimi:** Büyük yeniden düzenlemeler ve çok dosyalı özellikler için bağlam penceresinin son %20'sinden kaçının. Daha düşük hassasiyet gerektiren görevler (tekli düzenlemeler, dokümanlar, basit düzeltmeler) daha yüksek kullanımı tolere eder.
-
-**Build sorun giderme:** build-error-resolver agentini kullanın → hataları analiz edin → artımlı olarak düzeltin → her düzeltmeden sonra doğrulayın.
-
-## Proje Yapısı
-
-```
-agents/          — 28 özel subagent
-skills/          — 115 iş akışı skillleri ve alan bilgisi
-commands/        — 59 slash command
-hooks/           — Tetikleyici tabanlı otomasyonlar
-rules/           — Her zaman uyulması gereken kurallar (ortak + dile özel)
-scripts/         — Platformlar arası Node.js yardımcı programları
-mcp-configs/     — 14 MCP sunucu yapılandırması
-tests/           — Test paketi
-```
+PR özetini hedef dala göre tüm farkları ve test planını içerecek şekilde yazın. Mevcut arayüzleri koruyun. Yeni şablonların lisansını ve güvenliğini kontrol edin. Bağlam daraldığında veya işi devrederken kararları, yolları, eksik kontrolleri ve sonraki adımı özetleyin. Önce ilk anlamlı hatayı düzeltip tekrar test edin.
 
 ## Başarı Metrikleri
 

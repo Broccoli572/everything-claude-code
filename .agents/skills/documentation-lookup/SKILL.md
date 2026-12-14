@@ -1,12 +1,12 @@
 ---
 name: documentation-lookup
-description: Use up-to-date library and framework docs via Context7 MCP instead of training data. Activates for setup questions, API references, code examples, or when the user names a framework (e.g. React, Next.js, Prisma).
+description: Resolve version-sensitive framework or library questions with Context7 when available and local versioned documentation is insufficient.
 origin: ECC
 ---
 
 # Documentation Lookup (Context7)
 
-When the user asks about libraries, frameworks, or APIs, fetch current documentation via the Context7 MCP (tools `resolve-library-id` and `query-docs`) instead of relying on training data.
+Use the installed package version and its bundled docs first. If a current lookup is required, prefer matching official documentation and approved tools.
 
 ## Core Concepts
 
@@ -16,14 +16,7 @@ When the user asks about libraries, frameworks, or APIs, fetch current documenta
 
 ## When to use
 
-Activate when the user:
-
-- Asks setup or configuration questions (e.g. "How do I configure Next.js middleware?")
-- Requests code that depends on a library ("Write a Prisma query for...")
-- Needs API or reference information ("What are the Supabase auth methods?")
-- Mentions specific frameworks or libraries (React, Vue, Svelte, Express, Tailwind, Prisma, Supabase, etc.)
-
-Use this skill whenever the request depends on accurate, up-to-date behavior of a library, framework, or API. Applies across harnesses that have the Context7 MCP configured (e.g. Claude Code, Cursor, Codex).
+Look up unresolved API behavior, migration details, and version-specific setup. A framework mention alone does not trigger a lookup. If Context7 is unavailable, use the official versioned documentation or flag the remaining gap.
 
 ## How it works
 
@@ -32,7 +25,7 @@ Use this skill whenever the request depends on accurate, up-to-date behavior of 
 Call the **resolve-library-id** MCP tool with:
 
 - **libraryName**: The library or product name taken from the user's question (e.g. `Next.js`, `Prisma`, `Supabase`).
-- **query**: The user's full question. This improves relevance ranking of results.
+- **query**: Send only the minimal public technical question with relevant version information. Remove credentials, private identifiers and unrelated context.
 
 You must obtain a Context7-compatible library ID (format `/org/project` or `/org/project/version`) before querying docs. Do not call query-docs without a valid library ID from this step.
 
@@ -50,7 +43,7 @@ From the resolution results, choose one result using:
 Call the **query-docs** MCP tool with:
 
 - **libraryId**: The selected Context7 library ID from Step 2 (e.g. `/vercel/next.js`).
-- **query**: The user's specific question or task. Be specific to get relevant snippets.
+- **query**: Use the same minimized, redacted question.
 
 Limit: do not call query-docs (or resolve-library-id) more than 3 times per question. If the answer is unclear after 3 calls, state the uncertainty and use the best information you have rather than guessing.
 
@@ -84,7 +77,7 @@ Limit: do not call query-docs (or resolve-library-id) more than 3 times per ques
 
 ## Best Practices
 
-- **Be specific**: Use the user's full question as the query where possible for better relevance.
+- **Be specific**: Keep the technical detail needed to distinguish versions and APIs.
 - **Version awareness**: When users mention versions, use version-specific library IDs from the resolve step when available.
 - **Prefer official sources**: When multiple matches exist, prefer official or primary packages over community forks.
 - **No sensitive data**: Redact API keys, passwords, tokens, and other secrets from any query sent to Context7. Treat the user's question as potentially containing secrets before passing it to resolve-library-id or query-docs.

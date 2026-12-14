@@ -1,6 +1,6 @@
 ---
 name: fal-ai-media
-description: Unified media generation via fal.ai MCP — image, video, and audio. Covers text-to-image (Nano Banana), text/image-to-video (Seedance, Kling, Veo 3), text-to-speech (CSM-1B), and video-to-audio (ThinkSound). Use when the user wants to generate images, videos, or audio with AI.
+description: Generate or process images, audio and video when the requested provider is fal.ai.
 origin: ECC
 ---
 
@@ -10,15 +10,11 @@ Generate images, videos, and audio using fal.ai models via MCP.
 
 ## When to Activate
 
-- User wants to generate images from text prompts
-- Creating videos from text or images
-- Generating speech, music, or sound effects
-- Any media generation task
-- User says "generate image", "create video", "text to speech", "make a thumbnail", or similar
+Use for a task that explicitly selects fal.ai. Check available capabilities and estimate cost first. Confirm existing authorization covers each external upload and paid job before proceeding. Keep local work local when those steps are outside scope.
 
-## MCP Requirement
+## Optional setup
 
-fal.ai MCP server must be configured. Add to `~/.claude.json`:
+Check the current host first. Configure only on request. The following is a Claude Code example.
 
 ```json
 "fal-ai": {

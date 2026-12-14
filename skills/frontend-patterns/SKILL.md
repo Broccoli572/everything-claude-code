@@ -1,12 +1,12 @@
 ---
 name: frontend-patterns
-description: Frontend development patterns for React, Next.js, state management, performance optimization, and UI best practices.
+description: Design or debug React and Next.js components, state, performance, forms and accessible interactions. Skip for copy-only edits.
 origin: ECC
 ---
 
 # Frontend Development Patterns
 
-Modern frontend patterns for React, Next.js, and performant user interfaces.
+Start with the relevant section below. Check accessibility for interactive changes, including keyboard operation and focus management. Keep existing project conventions.
 
 ## When to Activate
 

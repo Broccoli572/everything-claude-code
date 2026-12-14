@@ -32,7 +32,7 @@ Screen Studio / raw footage
   → Descript or CapCut
 ```
 
-Each layer has a specific job. Do not skip layers. Do not try to make one tool do everything.
+Choose only the layers required by the requested output. Verify timing and playback. Use paid or external processing only when authorized.
 
 ## Layer 1: Capture (Screen Studio / Raw Footage)
 

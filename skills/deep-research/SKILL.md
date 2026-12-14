@@ -1,12 +1,12 @@
 ---
 name: deep-research
-description: Multi-source deep research using firecrawl and exa MCPs. Searches the web, synthesizes findings, and delivers cited reports with source attribution. Use when the user wants thorough research on any topic with evidence and citations.
+description: Synthesize multiple credible sources into a cited report when the task calls for in-depth research.
 origin: ECC
 ---
 
 # Deep Research
 
-Produce thorough, cited research reports from multiple web sources using firecrawl and exa MCP tools.
+Reuse relevant evidence. Select available, authorized sources for the question and identify uncertainty.
 
 ## When to Activate
 
@@ -14,25 +14,16 @@ Produce thorough, cited research reports from multiple web sources using firecra
 - Competitive analysis, technology evaluation, or market sizing
 - Due diligence on companies, investors, or technologies
 - Any question requiring synthesis from multiple sources
-- User says "research", "deep dive", "investigate", or "what's the current state of"
 
-## MCP Requirements
+## Research tools
 
-At least one of:
-- **firecrawl** — `firecrawl_search`, `firecrawl_scrape`, `firecrawl_crawl`
-- **exa** — `web_search_exa`, `web_search_advanced_exa`, `crawling_exa`
-
-Both together give the best coverage. Configure in `~/.claude.json` or `~/.codex/config.toml`.
+The Firecrawl and Exa calls below are optional examples. Use appropriate available search or primary sources. Respect access limits and redact private details before external queries.
 
 ## Workflow
 
 ### Step 1: Understand the Goal
 
-Ask 1-2 quick clarifying questions:
-- "What's your goal — learning, making a decision, or writing something?"
-- "Any specific angle or depth you want?"
-
-If the user says "just research it" — skip ahead with reasonable defaults.
+Use the stated purpose, audience and scope. If a material choice is unresolved, ask a focused question. Otherwise proceed.
 
 ### Step 2: Plan the Research
 
@@ -46,7 +37,7 @@ Break the topic into 3-5 research sub-questions. Example:
 
 ### Step 3: Execute Multi-Source Search
 
-For EACH sub-question, search using available MCP tools:
+Search for evidence gaps using available sources and the relevant date range.
 
 **With firecrawl:**
 ```
@@ -56,7 +47,7 @@ firecrawl_search(query: "<sub-question keywords>", limit: 8)
 **With exa:**
 ```
 web_search_exa(query: "<sub-question keywords>", numResults: 8)
-web_search_advanced_exa(query: "<keywords>", numResults: 5, startPublishedDate: "2025-01-01")
+web_search_advanced_exa(query: "<keywords>", numResults: 5, startPublishedDate: "<relevant-date>")
 ```
 
 **Search strategy:**
@@ -124,16 +115,7 @@ Sub-questions investigated: [list]
 
 ## Parallel Research with Subagents
 
-For broad topics, use Claude Code's Task tool to parallelize:
-
-```
-Launch 3 research agents in parallel:
-1. Agent 1: Research sub-questions 1-2
-2. Agent 2: Research sub-questions 3-4
-3. Agent 3: Research sub-question 5 + cross-cutting themes
-```
-
-Each agent searches, reads sources, and returns findings. The main session synthesizes into the final report.
+Delegate independent questions only if authorized, supported and worthwhile. Otherwise research directly. Deduplicate sources and reconcile conflicting evidence before synthesis.
 
 ## Quality Rules
 

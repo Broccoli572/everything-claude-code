@@ -6,7 +6,7 @@ tools: Read, Write, Edit, Bash, Grep, Glob
 ---
 
 # Eval Harness Skill
-
+Define acceptance criteria, repeat trials and track regressions. Verify that `/eval` exists before use. Treat `.claude/evals` paths as examples specific to Claude Code. Otherwise use the project’s existing runner and reporting locations.
 A formal evaluation framework for Claude Code sessions, implementing eval-driven development (EDD) principles.
 
 ## When to Activate
